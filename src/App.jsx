@@ -277,6 +277,18 @@ const A11Y_STYLES = `
   }
 `;
 
+// --- CATEGORIAS DISPONÍVEIS ---
+const CATEGORIES_LIST = [
+  'Maquiagem',
+  'Skincare',
+  'Perfume',
+  'Cabelo',
+  'Corpo & Banho',
+  'Unhas',
+  'Kits',
+  'Masculino',
+];
+
 // --- MOCK DATA ---
 const productsMock = [
   { id: 1, name: 'Base Líquida Matte', category: 'Maquiagem', price: 89.90, quantity: 2, imageUrl: 'https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=300', rating: 4.8, description: 'Cobertura média a alta, acabamento matte e longa duração.' },
@@ -303,6 +315,10 @@ const getCategoryColor = (category) => {
     'Skincare': 'bg-emerald-100 text-emerald-700 border-emerald-200',
     'Perfume': 'bg-purple-100 text-purple-700 border-purple-200',
     'Cabelo': 'bg-amber-100 text-amber-700 border-amber-200',
+    'Corpo & Banho': 'bg-rose-100 text-rose-700 border-rose-200',
+    'Unhas': 'bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200',
+    'Kits': 'bg-blue-100 text-blue-700 border-blue-200',
+    'Masculino': 'bg-slate-100 text-slate-700 border-slate-200',
   };
   return colors[category] || 'bg-gray-100 text-gray-700 border-gray-200';
 };
@@ -1285,7 +1301,9 @@ const AdminDashboard = ({ products, setProducts, onLogout, isLocalMode }) => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Categoria</label>
                   <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-rose-400 focus:outline-none bg-white">
-                    <option value="Maquiagem">Maquiagem</option><option value="Skincare">Skincare</option><option value="Perfume">Perfume</option><option value="Cabelo">Cabelo</option>
+                    {CATEGORIES_LIST.map(cat => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -1324,7 +1342,7 @@ const AdminDashboard = ({ products, setProducts, onLogout, isLocalMode }) => {
 const PublicStore = ({ products, onAdminRequest, settings }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('TODOS');
-  const categories = ['TODOS', 'Maquiagem', 'Skincare', 'Perfume', 'Cabelo'];
+  const categories = ['TODOS', ...CATEGORIES_LIST];
 
   const filteredProducts = products.filter(p => {
     const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.category.toLowerCase().includes(searchTerm.toLowerCase());
